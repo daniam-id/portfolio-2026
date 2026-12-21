@@ -1,0 +1,32 @@
+# Adam Dani Apta Mahendra
+
+> CTO & Product Engineer in Indonesia. Builds web apps, AI tools and WhatsApp automations with React, TypeScript and Gemini.
+
+Also known as Adam Daniam.
+
+- Website: https://adamdev.web.id/
+- Email: adam.daniamm@gmail.com
+- GitHub: https://github.com/daniam-id
+- LinkedIn: https://www.linkedin.com/in/adam-dani-apta-m-099408323/
+- Instagram: https://www.instagram.com/daniam.dnm/
+
+## Work & Projects
+
+- [Pandu.ai](https://github.com/daniam-id/pandu): Hackathon prototype for last-mile delivery dispatch. React, TypeScript, Gemini, Firestore, Cloud Run. (2026, Demo retired)
+- [NusaKas](https://nusa-kas.vercel.app): Hackathon cash book for small shops over WhatsApp. React 19, Node.js, Gemini, WhatsApp bot. [Code](https://github.com/daniam-id/NusaKas). (2025)
+- [RISKALA](https://github.com/daniam-id/stitch): Hackathon concept demo for workplace conflict scenarios. Next.js, TypeScript, Tailwind CSS. (2026, Demo retired)
+- [RT-Billing](https://rt-billing-web.vercel.app): Hackathon billing dashboard for a neighbourhood association. TypeScript, REST API, JWT. [Code](https://github.com/daniam-id/rt-billing). (2026)
+- [Venture Photobooth](https://venture-photobooth.vercel.app/): Photobooth editor that runs in the browser. Next.js, TypeScript, Playwright. (2026)
+- [Venture Studio](https://venturestudio.co.id/): Creative studio for design, branding and digital products. Next.js, Supabase, NestJS. (2026)
+
+## Experience
+
+- Jun 2026 – now: CTO & Product Engineer, Venture Studio
+- Apr – May 2026: Frontend engineer, team Pandu.ai (GDG Surabaya Mini Hackathon Antigravity 2026)
+- Dec 2025 – Jan 2026: Co-founder and full-stack developer, NusaKas (with Nadif Fijri)
+
+## Contact
+
+Tell me what you want built, or the manual task you want gone. Replies in English or Bahasa Indonesia.
+
+- Email: mailto:adam.daniamm@gmail.com
