@@ -124,7 +124,7 @@ export type Project = {
    * A screenshot taken from the running product. Without one the entry is set as type only, which is
    * why Pandu.ai and RISKALA carry no picture: both demos are retired and neither repo ships images.
    */
-  shot?: { src: string; alt: string; host: string };
+  shot?: { src: string; alt: string };
 };
 
 export const projects: Project[] = [
@@ -153,8 +153,7 @@ export const projects: Project[] = [
     year: "2025",
     shot: {
       src: "/projects/nusakas-1200.webp",
-      alt: "NusaKas landing page: the headline Keuangan Usaha Lebih Rapi over the cash-book call to action and pricing cards",
-      host: "nusa-kas.vercel.app",
+      alt: "NusaKas dashboard: a greeting to the shop owner above balance, income and expense totals",
     },
   },
   {
@@ -183,7 +182,6 @@ export const projects: Project[] = [
     shot: {
       src: "/projects/rtbilling-1200.webp",
       alt: "RT-Billing admin dashboard: billed, collected and overdue totals above the monthly transaction matrix",
-      host: "rt-billing-web.vercel.app",
     },
   },
   {
@@ -198,7 +196,6 @@ export const projects: Project[] = [
     shot: {
       src: "/projects/photobooth-1200.webp",
       alt: "Venture Photobooth editor: template rail, a three-slot strip filled with photos, and the capture inspector",
-      host: "venture-photobooth.vercel.app",
     },
   },
   {
@@ -213,7 +210,6 @@ export const projects: Project[] = [
     shot: {
       src: "/projects/venture-1200.webp",
       alt: "Venture Studio home page: the studio name, its one-line positioning, and the order button over colour blocks",
-      host: "venturestudio.co.id",
     },
   },
 ];
