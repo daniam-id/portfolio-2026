@@ -100,7 +100,7 @@
 .is-pinned .projects-heading { padding-block: 0; }
 
 
-.projects-deck.is-pinned { height: 1240svh; }
+.projects-deck.is-pinned { height: 1770svh; }
 .projects-deck.is-pinned :is(.project-layer, .project-lead) { position: absolute; inset: 0; display: grid; align-items: center; }
 .projects-deck.is-pinned .project-panel { padding: var(--nav) 0 0; }
 .projects-deck.is-pinned .project-lead { background: var(--lead); }

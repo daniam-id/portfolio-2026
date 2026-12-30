@@ -51,7 +51,7 @@ const shapes: Record<string, (p: number) => string> = {
   next: (p) => `inset(0% 0% 0% ${pct(100 - 100 * smooth(p))})`,
 };
 
-const MOVE = 1;
+const MOVE = 2;
 const HOLD = 1.1;
 
 /** The incoming panel sweeps in from the right through a shape taken from its own product. */
