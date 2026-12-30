@@ -56,6 +56,7 @@ const HOLD = 1.1;
 
 /** The incoming panel sweeps in from the right through a shape taken from its own product. */
 function build(root: HTMLElement) {
+  const draws: (() => void)[] = [];
   const timeline = gsap.timeline({ defaults: { ease: "none" } });
   timeline.to({}, { duration: 0.35 });
   gsap.utils.toArray<HTMLElement>("[data-panel]", root).forEach((panel) => {
@@ -69,13 +70,14 @@ function build(root: HTMLElement) {
       lead.style.clipPath = leadShape(clamp(state.p / 0.86));
     };
     draw();
+    draws.push(draw);
     const at = timeline.duration();
-    timeline.to(state, { p: 1, duration: MOVE, onUpdate: draw }, at);
+    timeline.to(state, { p: 1, duration: MOVE }, at);
     timeline.from(panel.querySelectorAll(".project-copy, .project-visual, .project-body--next"), { x: (i) => 140 + i * 120, duration: MOVE * 0.5, ease: "power2.out" }, at + MOVE * 0.5);
     timeline.addLabel(`at-${id}`, at + MOVE + 0.1);
     timeline.to({}, { duration: HOLD }, at + MOVE);
   });
-  return timeline;
+  return { timeline, draw: () => draws.forEach((draw) => draw()) };
 }
 
 const PINNED = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
@@ -94,9 +96,11 @@ export function useProjectDeck(ref: RefObject<HTMLDivElement | null>) {
 
     mm.add(PINNED, () => {
       root.classList.add("is-pinned");
-      const timeline = build(root);
+      const { timeline, draw } = build(root);
       const trigger = ScrollTrigger.create({
         trigger: root, start: "top top", end: "bottom bottom", scrub: true, animation: timeline, invalidateOnRefresh: true,
+        // A refresh restores the timeline with its own callbacks muted, so draw from the trigger instead.
+        onUpdate: draw, onRefresh: draw,
       });
 
       const goTo = (id: string, behavior: ScrollBehavior) => {
@@ -123,11 +127,22 @@ export function useProjectDeck(ref: RefObject<HTMLDivElement | null>) {
       };
       document.addEventListener("click", onClick);
       root.addEventListener("focusin", onFocus);
-      const first = idFrom(location.hash);
-      if (first) requestAnimationFrame(() => { ScrollTrigger.refresh(); goTo(first, "instant"); });
+      const goToHash = () => { goTo(idFrom(location.hash), "instant"); };
+      // One frame later, so this lands after the browser's own jump to the anchor.
+      const onHash = () => requestAnimationFrame(goToHash);
+      // Fonts and images move the deck while the page loads, so aim once it is done.
+      const settle = () => requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        goToHash();
+      });
+      window.addEventListener("hashchange", onHash);
+      if (document.readyState === "complete") settle();
+      else window.addEventListener("load", settle, { once: true });
 
       return () => {
         document.removeEventListener("click", onClick);
+        window.removeEventListener("hashchange", onHash);
+        window.removeEventListener("load", settle);
         root.removeEventListener("focusin", onFocus);
         root.classList.remove("is-pinned");
         // Written by hand in `draw`, so GSAP does not restore it.
