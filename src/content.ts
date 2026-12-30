@@ -146,10 +146,7 @@ export const projects: Project[] = [
     body: "An owner sends “Pemasukan 150000” or a receipt photo; Gemini reads it, files the entry and updates a live dashboard. I co-founded and built the product with Nadif Fijri.",
     stack: ["React 19", "Node.js", "Gemini", "WhatsApp bot"],
     tone: "tomato",
-    links: [
-      { label: "Open the app", href: "https://nusa-kas.vercel.app" },
-      { label: "Read the code", href: "https://github.com/daniam-id/NusaKas" },
-    ],
+    links: [{ label: "Read the code", href: "https://github.com/daniam-id/NusaKas" }],
     year: "2025",
     shot: {
       src: "/projects/nusakas-1200.webp",
