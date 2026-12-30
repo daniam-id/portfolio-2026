@@ -1,0 +1,10 @@
+/* White under `difference` inverts whatever is behind it, so the cursor shows on every panel colour. */
+.cursor-ring, .cursor-dot { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; mix-blend-mode: difference; opacity: 0; }
+.cursor-ring { width: 34px; height: 34px; border: 2px solid #fff; border-radius: 17px; }
+.cursor-ring::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #fff; opacity: 0; transition: opacity .15s linear; }
+.cursor-ring[data-down]::after { opacity: .25; }
+.cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #fff; }
+
+/* The system cursor goes away only while the drawn one is on screen. */
+.cursor-on :is(.cursor-ring, .cursor-dot) { opacity: 1; }
+.cursor-on, .cursor-on * { cursor: none !important; }

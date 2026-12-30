@@ -1,3 +1,4 @@
+import { Cursor } from "./components/Cursor";
 import { Nav } from "./components/Nav";
 import { Hero } from "./sections/Hero";
 import { About } from "./sections/About";
@@ -28,6 +29,7 @@ export function App() {
         <Experience />
       </main>
       <Contact />
+      <Cursor />
     </>
   );
 }
