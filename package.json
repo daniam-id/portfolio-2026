@@ -9,10 +9,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "gsap": "^3.15.1",
     "react": "^19.2.3",
     "react-dom": "^19.2.3"
   },
   "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/league-spartan": "^6.0.1",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",

@@ -59,41 +59,10 @@ export function usePageMotion() {
     }));
     root.querySelectorAll(".section").forEach((section) => visibility.observe(section));
 
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const covers = Array.from(root.querySelectorAll<HTMLElement>(".project-cover"));
-    const cleanups = covers.map((cover) => {
-      const art = cover.querySelector<HTMLElement>(".project-art");
-      if (!art) return () => {};
-      const reset = () => { art.style.removeProperty("transform"); };
-      const move = (event: PointerEvent) => {
-        if (media.matches || !fine.matches || event.pointerType !== "mouse") return;
-        const rect = cover.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - .5;
-        const y = (event.clientY - rect.top) / rect.height - .5;
-        art.style.transform = `perspective(900px) rotateX(${-y * 5}deg) rotateY(${x * 6}deg) translate3d(${x * 7}px,${y * 7}px,0) scale(1.025)`;
-      };
-      const preference = () => { reset(); cover.removeEventListener("pointermove", move); if (fine.matches && !media.matches) cover.addEventListener("pointermove", move, { passive: true }); };
-      preference();
-      cover.addEventListener("pointerleave", reset);
-      cover.addEventListener("pointercancel", reset);
-      window.addEventListener("blur", reset);
-      media.addEventListener("change", preference);
-      fine.addEventListener("change", preference);
-      return () => {
-        reset();
-        cover.removeEventListener("pointermove", move);
-        cover.removeEventListener("pointerleave", reset);
-        cover.removeEventListener("pointercancel", reset);
-        window.removeEventListener("blur", reset);
-        media.removeEventListener("change", preference);
-        fine.removeEventListener("change", preference);
-      };
-    });
     return () => {
       observer.disconnect(); visibility.disconnect();
       running.forEach((a) => a.cancel());
       media.removeEventListener("change", cancel);
-      cleanups.forEach((cleanup) => cleanup());
     };
   }, []);
   return ref;
