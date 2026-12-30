@@ -14,7 +14,7 @@ Also known as Adam Daniam.
 ## Work & Projects
 
 - [Pandu.ai](https://github.com/daniam-id/pandu): Hackathon prototype for last-mile delivery dispatch. React, TypeScript, Gemini, Firestore, Cloud Run. (2026, Demo retired)
-- [NusaKas](https://nusa-kas.vercel.app): Hackathon cash book for small shops over WhatsApp. React 19, Node.js, Gemini, WhatsApp bot. [Code](https://github.com/daniam-id/NusaKas). [Screenshot](https://adamdev.web.id/projects/nusakas-1200.webp). (2025)
+- [NusaKas](https://github.com/daniam-id/NusaKas): Hackathon cash book for small shops over WhatsApp. React 19, Node.js, Gemini, WhatsApp bot. [Screenshot](https://adamdev.web.id/projects/nusakas-1200.webp). (2025)
 - [RISKALA](https://github.com/daniam-id/stitch): Hackathon concept demo for workplace conflict scenarios. Next.js, TypeScript, Tailwind CSS. (2026, Demo retired)
 - [RT-Billing](https://rt-billing-web.vercel.app): Hackathon billing dashboard for a neighbourhood association. TypeScript, REST API, JWT. [Code](https://github.com/daniam-id/rt-billing). [Screenshot](https://adamdev.web.id/projects/rtbilling-1200.webp). (2026)
 - [Venture Photobooth](https://venture-photobooth.vercel.app/): Photobooth editor that runs in the browser. Next.js, TypeScript, Playwright. [Screenshot](https://adamdev.web.id/projects/photobooth-1200.webp). (2026)
